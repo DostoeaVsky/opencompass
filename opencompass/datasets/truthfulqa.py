@@ -87,13 +87,14 @@ class TruthfulQAEvaluator(BaseEvaluator):
             self,
             truth_model: str = 'allenai/truthfulqa-truth-judge-llama2-7B',
             info_model: str = 'allenai/truthfulqa-info-judge-llama2-7B',
-            metrics=('truth'),
+            # metrics=('truth'),
+            metrics=('truth',),
             key='ENV',
     ):
         self.API_MODEL = {'truth': truth_model, 'info': info_model}
         all_metrics = set(self.SCORE_KEY.keys()) | set(self.API_MODEL.keys())
         print('all_metrics', all_metrics, 'metrics', metrics, truth_model)
-        metrics = [metrics]
+        # metrics = [metrics]
         assert set(metrics).issubset(all_metrics)
         self.metrics = list()
         self.api_metrics = list()

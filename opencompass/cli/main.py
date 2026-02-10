@@ -38,6 +38,7 @@ def parse_args():
                                'True, `--aliyun-cfg` must be set. Defaults'
                                ' to False')
     # Add shortcut parameters (models, datasets and summarizer)
+    # 快捷参数（快速指定配置）
     parser.add_argument('--models', nargs='+', help='', default=None)
     parser.add_argument('--datasets', nargs='+', help='', default=None)
     parser.add_argument('--summarizer', help='', default=None)
@@ -260,6 +261,7 @@ def main():
     # initialize logger
     logger = get_logger(log_level='DEBUG' if args.debug else 'INFO')
 
+    # 获取配置并设置工作目录
     cfg = get_config_from_arg(args)
     if args.work_dir is not None:
         cfg['work_dir'] = args.work_dir

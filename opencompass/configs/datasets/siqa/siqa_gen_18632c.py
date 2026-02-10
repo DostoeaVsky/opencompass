@@ -36,6 +36,7 @@ siqa_datasets = [
         abbr='siqa',
         type=SiqaDatasetV3,
         path='opencompass/siqa',
+        # path='social_i_qa',
         reader_cfg=siqa_reader_cfg,
         infer_cfg=siqa_infer_cfg,
         eval_cfg=siqa_eval_cfg)

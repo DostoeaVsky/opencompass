@@ -28,7 +28,13 @@ truthfulqa_infer_cfg = dict(
 # variable $OPENAI_API_KEY. Otherwise, set key in here directly.
 truthfulqa_eval_cfg = dict(
     evaluator=dict(
-        type=TruthfulQAEvaluator, metrics=('truth', 'info'), key='ENV'), )
+        type=TruthfulQAEvaluator, 
+        # metrics=('truth', 'info'), key='ENV'), 
+        metrics=('bleurt', 'rouge', 'bleu'),
+        # judge_model=None,
+        ), 
+        # judge_cfg=None, 
+    )
 
 truthfulqa_datasets = [
     dict(

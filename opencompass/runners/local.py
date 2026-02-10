@@ -163,6 +163,13 @@ class LocalRunner(BaseRunner):
             def submit(task, index):
                 task = TASKS.build(dict(cfg=task, type=self.task_cfg['type']))
                 num_gpus = task.num_gpus
+
+                # debug
+                print('==== GPU ASSERT DEBUG ====')
+                print(f'gpus array      : {gpus}')
+                print(f'len(gpus)       : {len(gpus)}')
+                print(f'task.num_gpus   : {num_gpus}')
+                print('==========================')
                 assert len(gpus) >= num_gpus
 
                 while True:
